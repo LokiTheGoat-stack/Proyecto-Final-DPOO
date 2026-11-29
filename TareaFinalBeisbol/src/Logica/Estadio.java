@@ -1,3 +1,4 @@
+package Logica;
 
 public class Estadio {
 	private String nombre;

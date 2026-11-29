@@ -1,3 +1,4 @@
+package Logica;
 
 public class Lanzador extends Jugador {
 	private int entradasLanzadas;

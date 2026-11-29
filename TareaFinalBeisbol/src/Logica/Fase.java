@@ -1,3 +1,4 @@
+package Logica;
 import java.util.Date;
 public class Fase {
 	private String nombre;

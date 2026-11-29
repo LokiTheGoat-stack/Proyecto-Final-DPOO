@@ -1,3 +1,4 @@
+package Logica;
 import java.util.ArrayList;
 public class Equipo implements Identificador{
 	
