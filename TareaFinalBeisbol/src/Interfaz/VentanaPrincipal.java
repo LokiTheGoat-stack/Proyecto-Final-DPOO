@@ -45,12 +45,12 @@ public class VentanaPrincipal extends JFrame {
 		
 		JSplitPane splitPane_2 = new JSplitPane();
 		tabbedPane.addTab("Resumen", null, splitPane_2, null);
-
-		JSplitPane splitPane_1 = new JSplitPane();
-		tabbedPane.addTab("Partidos", null, splitPane_1, null);
 		
-		TabEquipo tabEquipo = new TabEquipo();
-		tabbedPane.addTab("New tab", null, tabEquipo, null);
+		TabPartidos tabPartidos = new TabPartidos();
+		tabbedPane.addTab("Partidos", null, tabPartidos, null);
+		
+		TabEquipos tabEquipos = new TabEquipos();
+		tabbedPane.addTab("Equipos", null, tabEquipos, null);
 	}
 
 }
