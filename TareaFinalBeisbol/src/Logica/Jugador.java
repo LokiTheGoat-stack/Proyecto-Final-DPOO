@@ -32,29 +32,46 @@ public abstract class Jugador extends Pelotero {
             return posicion;
         }
        public void setPosicion(String posicion) {
-    	    // validar y asignar
+    	    this.posicion = posicion;
     	}
        public int getVecesAlBate() {
     	    return vecesAlBate;
     	}
        public void setVecesAlBate(int vecesAlBate) {
-    	    // validar y asignar
+    	    this.vecesAlBate = vecesAlBate;
     	}
        public int getHits() {
     	    return hits;
     	}
        public void setHits(int hits) {
-    	    //validar y asignar
+    	    this.hits = hits;
     	}
        public int getHomeRuns() {
     	    return homeRuns;
     	}
        public void setHomeRuns(int homeRuns) {
-    	    //validar y asignar
+    	    this.homeRuns = homeRuns;
     	}
+       
+	   	public ArrayList <String> getLesiones() {
+			return lesiones;
+		}
+		public void addLesion(String lesion) {
+			this.lesiones.add(lesion);
+		}
+		
+		public ArrayList<String> getErrores() {
+		return errores;
+	   }
+		public void addError(String error) {
+			this.errores.add(error);
+		}
     /* metodos 
      * public float getPromedioBateo();
      * public void addLesion(String);
      * public void removeLesion(int);
      */
+
+
+
 }

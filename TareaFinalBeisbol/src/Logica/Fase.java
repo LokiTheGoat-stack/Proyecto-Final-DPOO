@@ -19,28 +19,28 @@ public class Fase {
 	    return nombre;
 	}
 	public void setNombre(String nombre) {
-	    // validar y asignar
+	    this.nombre = nombre;
 	}
 
 	public Date getFechaComienzo() {
 	    return fechaComienzo;
 	}
 	public void setFechaComienzo(Date fechaComienzo) {
-	    // validar y asignar
+	    this.fechaComienzo = fechaComienzo;
 	}
 
 	public Date getFechaFinal() {
 	    return fechaFinal;
 	}
 	public void setFechaFinal(Date fechaFinal) {
-	    // validar y asignar
+	    this.fechaFinal = fechaFinal;
 	}
 
 	public int getCantEquipos() {
 	    return cantEquipos;
 	}
 	public void setCantEquipos(int cantEquipos) {
-	    // validar y asignar
+	    this.cantEquipos = cantEquipos;
 	}
 
 }

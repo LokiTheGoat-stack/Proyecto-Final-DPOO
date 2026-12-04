@@ -15,19 +15,20 @@ public abstract class Pelotero implements Identificador{
 			
 		}
      //definicion del constructor
-		 public Pelotero(String id, String nombre, int numero, int aniosEnEquipo) {
-			    setId(id);
-			    setNombre(nombre);
-			    setNumero(numero);
-			    setAniosEnEquipo(aniosEnEquipo);
-		 }
+		public Pelotero(String id, String nombre, int numero, int aniosEnEquipo) {
+			setId(id);
+		    setNombre(nombre);
+		    setNumero(numero);
+		    setAniosEnEquipo(aniosEnEquipo);
+		}
 	//definicion de metodos getters  setters
 		 public String getNombre() {
 			    return nombre;
 		}
 		public void setNombre(String nombre) {
-			    // validar y asignar
-			}
+		    // validar y asignar
+			this.nombre = nombre;
+		}
 
 		public int getNumero() {
 			   return numero;

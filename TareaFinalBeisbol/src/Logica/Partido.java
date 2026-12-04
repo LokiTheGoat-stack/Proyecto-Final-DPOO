@@ -11,40 +11,22 @@ public class Partido implements Identificador {
 	private int cantAudiencia;
 	private boolean terminado;
 	
-	//AGREGAR EL ESTADIO!!!!!!!!!!//
-	
 	//definicion de los metodos implementados en la interface "Identificador"//
-		 public String getId(){
-			return id;
-		}
-		 public void setId(String id){
-			
-		}
-		 
-	//definnicion del constructor
-	public Partido(String id, Equipo visitante, Equipo local, Date fecha, Estadio estadio, Fase fase) {
-		setFecha(fecha);
-	    setCantAudiencia(cantAudiencia);
-	   
+	public String getId(){
+		return id;
 	}
-		//AGREGAR LOS HASMAP!!!!!!!!!//
+	public void setId(String id){
 		
-	    /* Clave 1 = visitante, clave 2 = home club (confirmar con el diagrama)
-	    this.equipos = new HashMap<>();
-	    this.equipos.put(1, visitante);
-	    this.equipos.put(2, local);
-	    this.carreras = new HashMap<>();
-	    this.carreras.put(1, 0);
-	    this.carreras.put(2, 0);
-	    this.cantAudiencia = 0;
-	    this.terminado = false;
-	    */
-	
-
+	}
+	//definnicion del constructor
+	public Partido(String id, Date fecha, int cantAudiencia, Equipo homeClub, Equipo visitante,Integer homeCarreras,Integer visitanteCarreras ,boolean terminado) {
+		setId(id);
+		agregarEquipos(homeClub ,visitante);
+		setFecha(fecha);
+		agregarCarreras(homeCarreras,visitanteCarreras);
+		setCantAudiencia(cantAudiencia);
+	}
 	//definicion de getters y setters
-
-	//Aqui iria la estructura del HsshMap "equipos"(get y set)
-	
 
 	public Date getFecha() {
 	    return fecha;
@@ -52,7 +34,6 @@ public class Partido implements Identificador {
 	public void setFecha(Date fecha) {
 	    // validar y asignar
 	}
-	//Aqui iria la estructura del HashMap "carreras"(get y set)
 
 	public int getCantAudiencia() {
 	    return cantAudiencia;
@@ -68,21 +49,22 @@ public class Partido implements Identificador {
 	public void setTerminado(boolean terminado) {
 	    // validar y asignar
 	}
+
+	public void resolverPartido (){
+		
+	}
 	
-	/*public Estadio getEstadio() {
-	    return estadio;
+	public void agregarEquipos(Equipo homeClub, Equipo visitante) {//agrega los equipos para resolver el partido
+		
+		equipos.put(0, homeClub);   //0 es el home club y 1 el equipo visitante
+		equipos.put(1,visitante);
+		
 	}
-	public void setEstadio(Estadio estadio) {
-	    // validar y asignar
+	public void agregarCarreras(Integer homeCarreras,Integer visitanteCarreras) {//agrega los equipos para resolver el partido
+		
+		carreras.put(0, homeCarreras);   //0 es el home club y 1 el equipo visitante
+		carreras.put(1,visitanteCarreras);
+		
 	}
-	public Fase getFase() {
-	    return fase;
-	}
-	public void setFase(Fase fase) {
-	    // validar y asignar
-	}*/
-	
-	//pubic void Partido ();\\
-	//public void ResolverPartido();\\
 	
 }
