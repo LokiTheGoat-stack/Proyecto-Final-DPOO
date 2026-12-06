@@ -65,7 +65,8 @@ public class PanelEquipo extends JPanel {
 		listaIntegrantes.btnEliminar.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
-				// equipo.remove(listaIntegrantes.getSelectedIndex());
+				listaIntegrantes.modelo.removeElementAt(listaIntegrantes.lista.getSelectedIndex());
+				equipo.removeIntegrante(listaIntegrantes.lista.getSelectedIndex());
 			}
 		});
 		
