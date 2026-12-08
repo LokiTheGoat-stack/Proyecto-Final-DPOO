@@ -26,7 +26,7 @@ public abstract class Pelotero implements Identificador{
 			    return nombre;
 		}
 		public void setNombre(String nombre) {
-		    // validar y asignar
+		    Validaciones.validarString(nombre);
 			this.nombre = nombre;
 		}
 

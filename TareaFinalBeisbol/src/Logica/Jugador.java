@@ -32,7 +32,8 @@ public abstract class Jugador extends Pelotero {
             return posicion;
         }
        public void setPosicion(String posicion) {
-    	    this.posicion = posicion;
+    	    Validaciones.validarString(posicion);
+    	    this.posicion=posicion;
     	}
        public int getVecesAlBate() {
     	    return vecesAlBate;
@@ -57,6 +58,7 @@ public abstract class Jugador extends Pelotero {
 			return lesiones;
 		}
 		public void addLesion(String lesion) {
+			Validaciones.validarString(lesion);
 			this.lesiones.add(lesion);
 		}
 		
@@ -64,6 +66,7 @@ public abstract class Jugador extends Pelotero {
 		return errores;
 	   }
 		public void addError(String error) {
+			 Validaciones.validarString(error);
 			this.errores.add(error);
 		}
     /* metodos 

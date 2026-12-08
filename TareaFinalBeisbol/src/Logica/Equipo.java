@@ -40,7 +40,7 @@ public class Equipo implements Identificador{
 			    return nombre;
 			}
 			public void setNombre(String nombre) {
-			    // validar y asignar
+			    Validaciones.validarString(nombre);
 			    this.nombre = nombre;
 			}
 
@@ -48,7 +48,7 @@ public class Equipo implements Identificador{
 			    return provincia;
 			}
 			public void setProvincia(String provincia) {
-			    // validar y asignar
+				 Validaciones.validarString(provincia);
 			    this.provincia = provincia;
 			}
 
@@ -73,7 +73,7 @@ public class Equipo implements Identificador{
 			    return mascota;
 			}
 			public void setMascota(String mascota) {
-			    // validar y asignar
+				 Validaciones.validarString(mascota);
 				this.mascota = mascota;
 			}
 
@@ -88,7 +88,7 @@ public class Equipo implements Identificador{
 			    return director;
 			}
 			public void setDirector(String director) {
-			    // validar y asignar
+				 Validaciones.validarString(director);
 				this.director = director;
 			}
 
