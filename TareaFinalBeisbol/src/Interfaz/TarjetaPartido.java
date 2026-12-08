@@ -1,14 +1,22 @@
 package Interfaz;
 
 import javax.swing.JPanel;
+
 import java.awt.BorderLayout;
+
 import javax.swing.Box;
 import javax.swing.border.LineBorder;
+
 import java.awt.Color;
 import java.awt.Component;
+
 import javax.swing.JLabel;
+
 import java.awt.Dimension;
+
 import javax.swing.JButton;
+
+import Logica.Partido;
 
 public class TarjetaPartido extends JPanel {
 	
@@ -114,4 +122,13 @@ public class TarjetaPartido extends JPanel {
 		raiz.add(btnTerminarPartido);
 	}
 
+	public void refrescarTarjetaPartido(Partido partido){
+		this.lblEquipo1.setText(partido.getEquipos().get(0).getNombre());
+		this.lblEquipo2.setText(partido.getEquipos().get(1).getNombre());
+		this.lblCarreras1.setText(partido.getCarreras().get(0) + " Carreras");
+		this.lblCarreras2.setText(partido.getCarreras().get(1) + " Carreras");
+		this.lblFechapartido.setText("" + partido.getFecha());
+		this.lblParticipantespartido.setText("" + partido.getCantAudiencia());
+		this.lblEstadopartido.setText(partido.getTerminado() ? "Terminado" : "No terminado");
+	}
 }

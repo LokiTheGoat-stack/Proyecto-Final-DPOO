@@ -20,6 +20,8 @@ import javax.swing.JLabel;
 
 import Logica.Equipo;
 import Logica.Inicializadora;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class TabEquipos extends JPanel {
 	
@@ -29,6 +31,12 @@ public class TabEquipos extends JPanel {
 		setLayout(new BorderLayout(0, 0));
 		
 		tabs = new JTabbedPane(JTabbedPane.TOP);
+		tabs.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				getSelectedPanelEquipo().mostrarTarjetaEquipo();
+			}
+		});
 		tabs.setBorder(null);
 		add(tabs);
 		
@@ -40,5 +48,10 @@ public class TabEquipos extends JPanel {
 		for (Equipo equipo : Inicializadora.serie.getEquipos()){
 			tabs.addTab(equipo.getNombre(), null, new PanelEquipo(equipo), null);
 		}
+	}
+	
+	public PanelEquipo getSelectedPanelEquipo(){
+		PanelEquipo panel = (PanelEquipo) tabs.getSelectedComponent();
+		return panel;
 	}
 }

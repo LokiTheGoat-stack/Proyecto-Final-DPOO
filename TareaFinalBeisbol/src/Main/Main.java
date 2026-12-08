@@ -10,7 +10,6 @@ public class Main {
 		
 		Inicializadora.inicializarDatos();
 		VentanaPrincipal ventanaPrincipal = new VentanaPrincipal();
-		ventanaPrincipal.setBounds(300, 100, 920, 500);
 		ventanaPrincipal.show();
 
 	}

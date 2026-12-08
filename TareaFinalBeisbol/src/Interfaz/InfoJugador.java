@@ -1,14 +1,24 @@
 package Interfaz;
 
 import javax.swing.JPanel;
+
 import java.awt.BorderLayout;
+
 import javax.swing.Box;
 import javax.swing.JSplitPane;
+
 import java.awt.Dimension;
 import java.awt.Component;
+
 import javax.swing.JLabel;
 import javax.swing.border.TitledBorder;
+
+import Logica.Jugador;
+import Logica.Lanzador;
+
 import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class InfoJugador extends JPanel {
 	
@@ -29,10 +39,10 @@ public class InfoJugador extends JPanel {
 	// Etiquetas especificas de Jugador
 	JLabel lblEntradasLanzadas = new JLabel("Entradas Lanzadas");
 	JLabel lblEntradaslanzadasjugador = new JLabel("entradasLanzadasJugador");
-	JLabel lblEntradasPermitidas = new JLabel("Entradas Permitidas");
-	JLabel lblEntradaspermitidasjugador = new JLabel("entradasPermitidasJugador");
-	JLabel lblCarrerasLimpias = new JLabel("Carreras Limpias");
-	JLabel lblCarreraslimpiasjugador = new JLabel("carrerasLimpiasJugador");
+	JLabel lblCarrerasPermitidas = new JLabel("Carreras Permitidas");
+	JLabel lblCarrerasPermitidasjugador = new JLabel("carrerasPermitidasJugador");
+	JLabel lblPromedioCarrerasLimpias = new JLabel("Promedio de Carreras Limpias");
+	JLabel lblPromedioCarreraslimpiasjugador = new JLabel("carrerasLimpiasJugador");
 	
 	public InfoJugador() {
 		setOpaque(false);
@@ -66,7 +76,7 @@ public class InfoJugador extends JPanel {
 		verticalBox.setOpaque(true);
 		splitPane.setLeftComponent(verticalBox);
 		
-		Component rigidArea = Box.createRigidArea(new Dimension(150, 0));
+		Component rigidArea = Box.createRigidArea(new Dimension(250, 0));
 		verticalBox.add(rigidArea);
 		
 		Component verticalGlue = Box.createVerticalGlue();
@@ -132,29 +142,74 @@ public class InfoJugador extends JPanel {
 		Component verticalGlue_6 = Box.createVerticalGlue();
 		verticalBox.add(verticalGlue_6);
 		
-		lblEntradasPermitidas.setAlignmentX(Component.CENTER_ALIGNMENT);
-		verticalBox.add(lblEntradasPermitidas);
+		lblCarrerasPermitidas.setAlignmentX(Component.CENTER_ALIGNMENT);
+		verticalBox.add(lblCarrerasPermitidas);
 		
 		Component verticalStrut_5 = Box.createVerticalStrut(5);
 		verticalBox.add(verticalStrut_5);
 		
-		lblEntradaspermitidasjugador.setAlignmentX(Component.CENTER_ALIGNMENT);
-		verticalBox.add(lblEntradaspermitidasjugador);
+		lblCarrerasPermitidasjugador.setAlignmentX(Component.CENTER_ALIGNMENT);
+		verticalBox.add(lblCarrerasPermitidasjugador);
 		
 		Component verticalGlue_7 = Box.createVerticalGlue();
 		verticalBox.add(verticalGlue_7);
 		
-		lblCarrerasLimpias.setAlignmentX(Component.CENTER_ALIGNMENT);
-		verticalBox.add(lblCarrerasLimpias);
+		lblPromedioCarrerasLimpias.setAlignmentX(Component.CENTER_ALIGNMENT);
+		verticalBox.add(lblPromedioCarrerasLimpias);
 		
 		Component verticalStrut_6 = Box.createVerticalStrut(5);
 		verticalBox.add(verticalStrut_6);
 		
-		lblCarreraslimpiasjugador.setAlignmentX(Component.CENTER_ALIGNMENT);
-		verticalBox.add(lblCarreraslimpiasjugador);
+		lblPromedioCarreraslimpiasjugador.setAlignmentX(Component.CENTER_ALIGNMENT);
+		verticalBox.add(lblPromedioCarreraslimpiasjugador);
 		
 		Component verticalGlue_8 = Box.createVerticalGlue();
 		verticalBox.add(verticalGlue_8);
+		
+		// Configuracion de botones de listaLesiones y listaErrores
+		listaLesiones.btnAnnadir.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				
+				VentanaAddLesion ventanaAddLesion = new VentanaAddLesion();
+				ventanaAddLesion.setBounds(500, 200, 350, 200);
+				ventanaAddLesion.show();
+				
+			}
+		});
+		
+		listaErrores.btnAnnadir.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				
+				VentanaAddError ventanaAddError = new VentanaAddError();
+				ventanaAddError.setBounds(500, 200, 350, 200);
+				ventanaAddError.show();
+				
+			}
+		});
 	}
+	
+	public void refrescarInfoJugador (Jugador jugador){
+		this.lblPosicionjugador.setText(jugador.getPosicion());
+		this.lblVecesbatejugador.setText("" + jugador.getVecesAlBate());
+		this.lblHitsjugador.setText("" + jugador.getHits());
+		this.lblHomerunsjugador.setText("" + jugador.getHomeRuns());
+		
+		if (jugador instanceof Lanzador){
+			this.lblEntradaslanzadasjugador.setText("" + ((Lanzador) jugador).getEntradasLanzadas());
+			this.lblCarrerasPermitidasjugador.setText("" + ((Lanzador) jugador).getCarrerasPermitidas());
+			this.lblPromedioCarreraslimpiasjugador.setText("" + ((Lanzador) jugador).getPromedioCarrerasLimpias());
+		}
+		else{
+			this.lblEntradasLanzadas.setText("");
+			this.lblCarrerasPermitidas.setText("");
+			this.lblPromedioCarrerasLimpias.setText("");
+			
+			this.lblEntradaslanzadasjugador.setText("");
+			this.lblCarrerasPermitidasjugador.setText("");
+			this.lblPromedioCarreraslimpiasjugador.setText("");
+		}
+;	}
 
 }

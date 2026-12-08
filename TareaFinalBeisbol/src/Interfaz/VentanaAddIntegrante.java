@@ -1,29 +1,41 @@
 package Interfaz;
 
 import javax.swing.JFrame;
+
 import java.awt.BorderLayout;
+
+import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.Box;
 import javax.swing.JButton;
+
 import java.awt.Component;
+
 import javax.swing.border.LineBorder;
+
 import java.awt.Color;
 import java.awt.Dimension;
+
 import javax.swing.SwingConstants;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import javax.swing.JLabel;
+
 public class VentanaAddIntegrante extends JFrame {
 	
-	final JPanel panelPrincipal = new JPanel();
+	final JPanel panelPrincipal;
+	private JComponent formulario = null;
 	
 	public VentanaAddIntegrante() {
 		setTitle("A\u00F1adir Integrante");
 		getContentPane().setLayout(new BorderLayout(0, 0));
 		
+		panelPrincipal = new JPanel();
 		JPanel panel = new JPanel();
 		getContentPane().add(panel, BorderLayout.NORTH);
 		
@@ -59,13 +71,52 @@ public class VentanaAddIntegrante extends JFrame {
 		JButton btnAadirLanzador = new JButton("A\u00F1adir Lanzador");
 		panel_5.add(btnAadirLanzador, BorderLayout.EAST);
 		btnAadirLanzador.setAlignmentX(Component.RIGHT_ALIGNMENT);
-
+		
 		btnAadirEntrenador.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
-				//WIP
-				VentanaAddEntrenador ventanaAddEntrenador_1 = new VentanaAddEntrenador();
-				panelPrincipal.add(ventanaAddEntrenador_1, BorderLayout.CENTER);
+				if (formulario != null){
+					panelPrincipal.remove(formulario);
+				}
+				
+				VentanaAddEntrenador ventanaAddEntrenador = new VentanaAddEntrenador();
+				panelPrincipal.add(ventanaAddEntrenador, BorderLayout.CENTER);
+				
+				formulario = ventanaAddEntrenador;
+				panelPrincipal.revalidate();
+				panelPrincipal.repaint();
+			}
+		});
+		
+		btnAadirLanzador.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				if (formulario != null){
+					panelPrincipal.remove(formulario);
+				}
+				
+				VentanaAddLanzador ventanaAddLanzador = new VentanaAddLanzador();
+				panelPrincipal.add(ventanaAddLanzador, BorderLayout.CENTER);
+
+				formulario = ventanaAddLanzador;
+				panelPrincipal.revalidate();
+				panelPrincipal.repaint();
+			}
+		});
+		
+		btnAadirBateador.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				if (formulario != null){
+					panelPrincipal.remove(formulario);
+				}
+				
+				VentanaAddBateador ventanaAddBateador = new VentanaAddBateador();
+				panelPrincipal.add(ventanaAddBateador, BorderLayout.CENTER);
+
+				formulario = ventanaAddBateador;
+				panelPrincipal.revalidate();
+				panelPrincipal.repaint();
 			}
 		});
 	}

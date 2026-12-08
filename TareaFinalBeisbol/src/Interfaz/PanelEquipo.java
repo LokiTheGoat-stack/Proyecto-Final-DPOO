@@ -55,6 +55,21 @@ public class PanelEquipo extends JPanel {
 		tarjetaJugador = new TarjetaJugador();
 		panelDerecho.add(tarjetaJugador, "jugador");
 		
+		// Cambiar entre tarjetas jugador y equipo
+		listaIntegrantes.lista.addListSelectionListener(new ListSelectionListener() {
+			public void valueChanged(ListSelectionEvent evento) {
+				if(!evento.getValueIsAdjusting()){
+					int index = listaIntegrantes.lista.getSelectedIndex();
+					if (index != -1){
+						System.out.println("Valor cambiado");
+						tarjetaJugador.refrescarTarjeta(equipo.getIntegrante(index));
+						mostrarTarjetaJugador();
+					}
+				}
+			}
+		});
+		
+		// Annadir / Elminar jugadores
 		listaIntegrantes.btnAnnadir.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
@@ -65,18 +80,12 @@ public class PanelEquipo extends JPanel {
 		listaIntegrantes.btnEliminar.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
-				listaIntegrantes.modelo.removeElementAt(listaIntegrantes.lista.getSelectedIndex());
-				equipo.removeIntegrante(listaIntegrantes.lista.getSelectedIndex());
-			}
-		});
-		
-		//  WORK IN PROGRESS  //
-		listaIntegrantes.lista.addListSelectionListener(new ListSelectionListener() {
-			public void valueChanged(ListSelectionEvent arg0) {
-				String seleccionado = listaIntegrantes.lista.getSelectedValue();
-				if (seleccionado != null){
-					System.out.println("beep");
-			}
+				if(listaIntegrantes.lista.getSelectedIndex() != -1){
+					equipo.removeIntegrante(listaIntegrantes.lista.getSelectedIndex());
+					listaIntegrantes.modelo.removeElementAt(listaIntegrantes.lista.getSelectedIndex());
+					tarjetaEquipo.refrescarTarjetaEquipo();
+					mostrarTarjetaEquipo();
+				}
 			}
 		});
 		
@@ -92,8 +101,15 @@ public class PanelEquipo extends JPanel {
 	
 	public void abrirVentanaAddIntegrante(){
 		VentanaAddIntegrante ventanaAddIntegrante = new VentanaAddIntegrante();
-		ventanaAddIntegrante.setBounds(500, 200, 520, 350);
+		ventanaAddIntegrante.setBounds(500, 200, 520, 450);
 		ventanaAddIntegrante.show();
+	}
+	
+	public void mostrarTarjetaEquipo(){
+		cardLayout.show(panelDerecho, "equipo");
+	}
+	public void mostrarTarjetaJugador(){
+		cardLayout.show(panelDerecho, "jugador");
 	}
 
 }

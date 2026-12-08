@@ -3,15 +3,23 @@ package Interfaz;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 
+import Logica.Estadio;
+import Logica.Inicializadora;
+import Logica.Pelotero;
+
 import java.awt.BorderLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 
 public class TabEstadios extends JPanel {
 	
 	ListaEditable listaEditable = new ListaEditable();
+	ArrayList<Estadio> estadios;
 	
 	public TabEstadios() {
+		this.estadios = Inicializadora.serie.getEstadios();
+		
 		setLayout(new BorderLayout(0, 0));
 		
 		JSplitPane splitPane = new JSplitPane();
@@ -33,6 +41,15 @@ public class TabEstadios extends JPanel {
 				
 			}
 		});
+		
+		refrescarLista();
+	}
+	
+	public void refrescarLista(){
+		listaEditable.clear();
+		for (Estadio estadio : estadios){
+			listaEditable.add(estadio.getNombre());
+		}
 	}
 
 }

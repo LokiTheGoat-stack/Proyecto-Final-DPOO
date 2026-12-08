@@ -1,12 +1,18 @@
 package Interfaz;
 
 import javax.swing.JPanel;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
+
 import javax.swing.border.LineBorder;
 import javax.swing.Box;
+
 import java.awt.Component;
+
 import javax.swing.JLabel;
+
+import Logica.Estadio;
 
 public class TarjetaEstadio extends JPanel {
 	
@@ -18,6 +24,7 @@ public class TarjetaEstadio extends JPanel {
 	JLabel lblCapacidadcant = new JLabel("CapacidadCant");
 	
 	public TarjetaEstadio() {
+		
 		setBackground(new Color(255, 255, 255));
 		setLayout(new BorderLayout(0, 0));
 		
@@ -74,4 +81,9 @@ public class TarjetaEstadio extends JPanel {
 		verticalBox.add(verticalGlue_2);
 	}
 
+	public void refrescarTarjetaEstadio(Estadio estadio){
+		this.lblEstadionombre.setText(estadio.getNombre());
+		this.lblProvincianombre.setText(estadio.getProvincia());
+		this.lblCapacidadcant.setText("" + estadio.getCapacidad());
+	}
 }

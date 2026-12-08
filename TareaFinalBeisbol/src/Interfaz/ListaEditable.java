@@ -52,12 +52,12 @@ public class ListaEditable extends JPanel {
 		
 		panelBotones.add(btnEliminar);
 		btnEliminar.setAlignmentY(Component.BOTTOM_ALIGNMENT);
-		btnEliminar.addMouseListener(new MouseAdapter() {
+		/*btnEliminar.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
 				remove(lista.getSelectedIndex());
 			}
-		});
+		});*/
 	}
 	
 	public void setTitulo(String titulo){

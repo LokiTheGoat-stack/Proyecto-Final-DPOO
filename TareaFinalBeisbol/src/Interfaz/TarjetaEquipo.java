@@ -232,7 +232,6 @@ public class TarjetaEquipo extends JPanel {
 		Component verticalGlue_5 = Box.createVerticalGlue();
 		verticalBox_1.add(verticalGlue_5);
 		
-		refrescarListaLesionados();
 		refrescarTarjetaEquipo();
 	}
 	
@@ -241,7 +240,6 @@ public class TarjetaEquipo extends JPanel {
 		for (Pelotero integrante : equipo.getIntegrantes()){
 			if (integrante instanceof Jugador){
 				if (((Jugador) integrante).getLesiones().size() > 0){
-					for (String lesion : ((Jugador) integrante).getLesiones())
 					modeloLesionados.addElement(integrante.getNombre());
 				}
 			}
@@ -253,5 +251,6 @@ public class TarjetaEquipo extends JPanel {
 		lblProvincia.setText(equipo.getProvincia());
 		lblMascotanombre.setText(equipo.getMascota());
 		lblDirectornombre.setText(equipo.getDirector());
+		refrescarListaLesionados();
 	}
 }

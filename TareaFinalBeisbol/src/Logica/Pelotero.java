@@ -39,6 +39,8 @@ public abstract class Pelotero implements Identificador{
 			if((numero<1) || (numero>99)){
 	       throw new IllegalArgumentException("El número debe de estar entre 1 y 99");
 			}
+			else
+				this.numero = numero;
 		}
 
 		public int getAniosEnEquipo() {
