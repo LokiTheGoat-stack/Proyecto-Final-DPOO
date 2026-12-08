@@ -3,6 +3,9 @@ package Interfaz;
 import javax.swing.JPanel;
 import javax.swing.Box;
 import javax.swing.JLabel;
+
+import Logica.Entrenador;
+
 import java.awt.Component;
 import java.awt.BorderLayout;
 
@@ -32,6 +35,10 @@ public class InfoEntrenador extends JPanel {
 		
 		Component verticalGlue = Box.createVerticalGlue();
 		verticalBox.add(verticalGlue);
+	}
+	
+	public void refrescarInfoEntrenador(Entrenador entrenador){
+		this.lblAnnosExperiencia.setText("" + entrenador.getAniosExperiencia());
 	}
 
 }

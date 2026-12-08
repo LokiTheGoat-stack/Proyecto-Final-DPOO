@@ -12,6 +12,8 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.border.LineBorder;
 import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class VentanaAddLesion extends JFrame {
 	private JTextField lesion;
@@ -52,6 +54,12 @@ public class VentanaAddLesion extends JFrame {
 		raiz.add(verticalGlue_1);
 		
 		JButton btnAnadirLesion = new JButton("A\u00F1adir Lesi\u00F3n");
+		btnAnadirLesion.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				
+			}
+		});
 		btnAnadirLesion.setAlignmentX(Component.CENTER_ALIGNMENT);
 		raiz.add(btnAnadirLesion);
 	}

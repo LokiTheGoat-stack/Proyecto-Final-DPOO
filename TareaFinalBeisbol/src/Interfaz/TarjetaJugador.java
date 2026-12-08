@@ -135,9 +135,6 @@ public class TarjetaJugador extends JPanel {
 		raiz.add(infoPelotero);
 		infoPelotero.setLayout(new BorderLayout(0, 0));
 		
-		//InfoJugador infoBateador = new InfoJugador();
-		//infoJugador.add(infoBateador, BorderLayout.CENTER);
-		
 	}
 	
 	public void refrescarTarjeta(Pelotero pelotero){
@@ -151,6 +148,7 @@ public class TarjetaJugador extends JPanel {
 		if (pelotero instanceof Entrenador){
 			System.out.println("Mostrando info Entrenador");
 			InfoEntrenador infoEntrenador = new InfoEntrenador();
+			infoEntrenador.refrescarInfoEntrenador((Entrenador)pelotero);
 			infoPelotero.add(infoEntrenador, BorderLayout.CENTER);
 			this.lblRoljugador.setText("Entrenador");
 		} else {

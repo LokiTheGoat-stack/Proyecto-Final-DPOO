@@ -251,6 +251,11 @@ public class TarjetaEquipo extends JPanel {
 		lblProvincia.setText(equipo.getProvincia());
 		lblMascotanombre.setText(equipo.getMascota());
 		lblDirectornombre.setText(equipo.getDirector());
+		this.lblGanadosCant.setText("" + equipo.getCampeonatosGanados());
+		this.lblParticipadosCant.setText("" + equipo.getCampeonatosParticipados());
+		this.lblPuntos.setText("Puntos: " + equipo.getPuntos());
+		lblMejorjugadorNombre.setText(equipo.getMejorJugador().getNombre());
+		lblPeorjugadorNombre.setText(equipo.getJugadorMasErrores().getNombre());
 		refrescarListaLesionados();
 	}
 }

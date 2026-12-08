@@ -4,7 +4,7 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 
 import Logica.Estadio;
-import Logica.Inicializadora;
+import Logica.Controladora;
 import Logica.Pelotero;
 
 import java.awt.BorderLayout;
@@ -18,7 +18,7 @@ public class TabEstadios extends JPanel {
 	ArrayList<Estadio> estadios;
 	
 	public TabEstadios() {
-		this.estadios = Inicializadora.serie.getEstadios();
+		this.estadios = Controladora.serie.getEstadios();
 		
 		setLayout(new BorderLayout(0, 0));
 		

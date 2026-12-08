@@ -1,6 +1,6 @@
 package Logica;
 
-public class Inicializadora {
+public class Controladora {
 
 	public static SerieNacional serie;
 
@@ -8,7 +8,11 @@ public class Inicializadora {
 
 		serie = new SerieNacional();
 
-		Equipo equipo1 = new Equipo("010100", "Industriales", "La Habana", 0, 0, "Leon", "Azul", "Juan");
+		for (Equipo equipo : Inicializacion.crearEquipos()){
+			serie.addEquipo(equipo);
+		}
+		
+		/*Equipo equipo1 = new Equipo("010100", "Industriales", "La Habana", 0, 0, "Leon", "Azul", "Juan");
 		Lanzador lanzador1 = new Lanzador("10010", "Gonzalo" , 13, 10, "pitcher", 10, 5, 3, 2, 4, 1);
 		lanzador1.addLesion("Fractura en el brazo");
 		Lanzador lanzador2 = new Lanzador("10110", "Pedro" , 2, 7, "pitcher", 11, 3, 4, 1, 5, 2);
@@ -22,6 +26,6 @@ public class Inicializadora {
 
 		Equipo equipo2 = new Equipo("010110", "Matanzas", "Matanzas", 0, 0, "Huracan", "Rojo", "Pedro");
 		serie.addEquipo(equipo2);
-
+		 */
 	}
 }
