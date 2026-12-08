@@ -108,7 +108,7 @@ public class Equipo implements Identificador{
 			    // validar y asignar
 				this.estaActivo = estaActivo;
 			}
-			public void addIntegrante(Pelotero integrante){
+			public void addPelotero(Pelotero integrante){
 				this.peloteros.add(integrante);
 			}
 			public void removeIntegrante (int i){
