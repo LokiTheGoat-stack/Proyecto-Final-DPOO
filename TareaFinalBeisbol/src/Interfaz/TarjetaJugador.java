@@ -19,7 +19,9 @@ import java.awt.Dimension;
 
 import javax.swing.border.MatteBorder;
 
+import Logica.Bateador;
 import Logica.Entrenador;
+import Logica.Jugador;
 import Logica.Pelotero;
 
 public class TarjetaJugador extends JPanel {
@@ -34,7 +36,7 @@ public class TarjetaJugador extends JPanel {
 	JLabel lblRol = new JLabel("Rol");
 	JLabel lblRoljugador = new JLabel("rolJugador");
 	
-	JPanel infoJugador;
+	JPanel infoPelotero;
 	
 	public TarjetaJugador() {
 		setLayout(new BorderLayout(0, 0));
@@ -128,26 +130,40 @@ public class TarjetaJugador extends JPanel {
 		Component verticalStrut_6 = Box.createVerticalStrut(5);
 		raiz.add(verticalStrut_6);
 		
-		infoJugador = new JPanel();
-		infoJugador.setOpaque(false);
-		raiz.add(infoJugador);
-		infoJugador.setLayout(new BorderLayout(0, 0));
+		infoPelotero = new JPanel();
+		infoPelotero.setOpaque(false);
+		raiz.add(infoPelotero);
+		infoPelotero.setLayout(new BorderLayout(0, 0));
 		
-		InfoJugador infoBateador = new InfoJugador();
-		infoJugador.add(infoBateador, BorderLayout.CENTER);
+		//InfoJugador infoBateador = new InfoJugador();
+		//infoJugador.add(infoBateador, BorderLayout.CENTER);
 		
 	}
 	
 	public void refrescarTarjeta(Pelotero pelotero){
 		this.pelotero = pelotero;
-		infoJugador.removeAll();
+		infoPelotero.removeAll();
+		
+		this.lblPeloteroNumero.setText("" + pelotero.getNumero());
+		this.lblNombrePelotero.setText(pelotero.getNombre());
+		this.lblPeloteroId.setText(pelotero.getId());
 		
 		if (pelotero instanceof Entrenador){
+			System.out.println("Mostrando info Entrenador");
 			InfoEntrenador infoEntrenador = new InfoEntrenador();
-			infoJugador.add(infoEntrenador, BorderLayout.CENTER);
+			infoPelotero.add(infoEntrenador, BorderLayout.CENTER);
+			this.lblRoljugador.setText("Entrenador");
 		} else {
+			System.out.println("Mostrando info Jugador");
 			InfoJugador infoJugador = new InfoJugador();
-			infoJugador.add(infoJugador, BorderLayout.CENTER);
+			infoJugador.refrescarInfoJugador((Jugador) pelotero);
+			infoPelotero.add(infoJugador, BorderLayout.CENTER);
+			if (pelotero instanceof Bateador){
+				this.lblRoljugador.setText("Bateador");
+			}
+			else{
+				this.lblRoljugador.setText("Lanzador");
+			}
 		}
 	}
 

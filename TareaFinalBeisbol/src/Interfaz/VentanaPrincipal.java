@@ -52,6 +52,7 @@ import Logica.SerieNacional;
 public class VentanaPrincipal extends JFrame {
 	public VentanaPrincipal() {
 		setTitle("Gestor de Serie Nacional de Beisbol");
+		setBounds(300, 100, 920, 500);
 		
 		Box raiz = Box.createVerticalBox();
 		getContentPane().add(raiz, BorderLayout.CENTER);

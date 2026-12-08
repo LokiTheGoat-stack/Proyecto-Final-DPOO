@@ -111,6 +111,7 @@ public class Equipo implements Identificador{
 				this.peloteros.add(integrante);
 			}
 			public void removeIntegrante (int i){
+				System.out.println("Removiendo integrante" + i);
 				this.peloteros.remove(i);
 			}
 			public ArrayList<Pelotero> getIntegrantes(){

@@ -135,6 +135,9 @@ public class VentanaAddLanzador extends JPanel {
 		Box columnaDer = Box.createVerticalBox();
 		raiz.add(columnaDer);
 		
+		Component verticalGlue_11 = Box.createVerticalGlue();
+		columnaDer.add(verticalGlue_11);
+		
 		JLabel lblEntradasLanzadas = new JLabel("Entradas Lanzadas");
 		columnaDer.add(lblEntradasLanzadas);
 		lblEntradasLanzadas.setAlignmentX(Component.CENTER_ALIGNMENT);

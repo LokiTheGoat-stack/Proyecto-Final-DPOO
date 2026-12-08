@@ -46,5 +46,9 @@ public class SerieNacional {
 		return this.equipos.get(i);
 	}
 	
+	public ArrayList<Estadio> getEstadios(){
+		return this.estadios;
+	}
+	
 	//public Equipo getMejorEquipo;\\
 }

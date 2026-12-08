@@ -60,11 +60,20 @@ public class Partido implements Identificador {
 		equipos.put(1,visitante);
 		
 	}
+	
+	public HashMap<Integer, Equipo> getEquipos(){
+		return equipos;
+	}
+	
 	public void agregarCarreras(Integer homeCarreras,Integer visitanteCarreras) {//agrega los equipos para resolver el partido
 		
 		carreras.put(0, homeCarreras);   //0 es el home club y 1 el equipo visitante
 		carreras.put(1,visitanteCarreras);
 		
+	}
+	
+	public HashMap<Integer, Integer> getCarreras(){
+		return carreras;
 	}
 	
 }
