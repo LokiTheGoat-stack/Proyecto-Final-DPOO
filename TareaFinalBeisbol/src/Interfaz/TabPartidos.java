@@ -45,8 +45,8 @@ public class TabPartidos extends JPanel {
 	}
 	public void refrescarLista(){
 		listaPartidos.clear();
-		for (Partido estadio : partidos){
-			listaPartidos.add("" + estadio.getFecha());
+		for (Partido partido : partidos){
+			listaPartidos.add("" + partido.getFecha());
 		}
 
 	}
