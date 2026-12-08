@@ -59,7 +59,8 @@ public class Equipo implements Identificador{
 			public void setCampeonatosParticipados(int campeonatosParticipados) {
 			    // deben ser numeros no negativos 
 				if(campeonatosParticipados<0)
-					throw new IllegalArgumentException("La cantidad de campeonatos en las que participó el equipo no debe ser negativa");		    
+					throw new IllegalArgumentException("La cantidad de campeonatos en las que participó el equipo no debe ser negativa");	
+				this.campeonatosParticipados = campeonatosParticipados;
 			}
 			public int getCampeonatosGanados() {
 			    return campeonatosGanados;
@@ -135,10 +136,10 @@ public class Equipo implements Identificador{
 				}
 				return lesionados;
 			}
-			public Jugador getJugadorMasErrores(){ //este metodo devuelve el jugador que mas errores cometio
+			public Pelotero getJugadorMasErrores(){ //este metodo devuelve el jugador que mas errores cometio
 				ArrayList<Pelotero> errores= new ArrayList<Pelotero> ();
 				int maxErrores = -1;
-				Jugador peorDeTodos = (Jugador)peloteros.get(0);
+				Pelotero peorDeTodos = peloteros.get(0);
 				for(Pelotero e: peloteros){
 					if(e instanceof Jugador){
 						Jugador peor = (Jugador)e;	
@@ -153,10 +154,10 @@ public class Equipo implements Identificador{
 				}
 				return peorDeTodos;
 			}
-			public Jugador getMejorJugador (){ //Metodo que busca el mejor jugador teniendo en cuenta los hits(1punto) y los homeruns(3 puntos);
+			public Pelotero getMejorJugador (){ //Metodo que busca el mejor jugador teniendo en cuenta los hits(1punto) y los homeruns(3 puntos);
 				int puntosTotales=0;
 				int mayorPuntos=-1;
-				Jugador mejor = (Jugador)peloteros.get(0);
+				Pelotero mejor = peloteros.get(0);
 				for(Pelotero p: peloteros){
 					if(p instanceof Jugador){
 						Jugador xd= (Jugador) p;
@@ -165,11 +166,11 @@ public class Equipo implements Identificador{
 						puntosTotales=puntosHits+puntosHomeRuns;
 						if(mayorPuntos<puntosTotales){
 							mayorPuntos=puntosTotales;
-							 mejor = xd;
+							mejor = xd;
 						}
 					}
 				}
-			return mejor;
+				return mejor;
 			}
 
 }

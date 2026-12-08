@@ -46,7 +46,7 @@ import java.awt.Dimension;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 
-import Logica.Inicializadora;
+import Logica.Controladora;
 import Logica.SerieNacional;
 
 public class VentanaPrincipal extends JFrame {

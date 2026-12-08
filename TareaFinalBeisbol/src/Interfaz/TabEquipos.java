@@ -19,7 +19,7 @@ import javax.swing.JSeparator;
 import javax.swing.JLabel;
 
 import Logica.Equipo;
-import Logica.Inicializadora;
+import Logica.Controladora;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -45,7 +45,7 @@ public class TabEquipos extends JPanel {
 	}
 	
 	public void inicializarTabs(){
-		for (Equipo equipo : Inicializadora.serie.getEquipos()){
+		for (Equipo equipo : Controladora.serie.getEquipos()){
 			tabs.addTab(equipo.getNombre(), null, new PanelEquipo(equipo), null);
 		}
 	}

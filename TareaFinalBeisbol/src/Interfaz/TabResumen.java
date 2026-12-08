@@ -27,7 +27,7 @@ import javax.swing.JList;
 import javax.swing.AbstractListModel;
 
 import Logica.Equipo;
-import Logica.Inicializadora;
+import Logica.Controladora;
 import Logica.SerieNacional;
 
 public class TabResumen extends JPanel {
@@ -182,7 +182,7 @@ public class TabResumen extends JPanel {
 		modeloDer.clear();
 		
 		boolean izq = true;
-		for (Equipo equipo : Inicializadora.serie.getEquipos()){
+		for (Equipo equipo : Controladora.serie.getEquipos()){
 			if (equipo.isEstaActivo() == true){
 				if (izq){
 					modeloIzq.addElement(equipo.getNombre());
