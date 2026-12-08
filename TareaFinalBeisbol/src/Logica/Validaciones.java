@@ -10,8 +10,8 @@ public class Validaciones {
 	    if (letra_espacio.isEmpty()) {
 	        throw new IllegalArgumentException("El valor introducido no puede estar vacio");
 	    }
-	    if (letra_espacio.length() < 5 || letra_espacio.length() > 30) {
-	        throw new IllegalArgumentException("EL valor introducido debe tener entre 5 y 30 caracteres");
+	    if (letra_espacio.length() < 3 || letra_espacio.length() > 30) {
+	        throw new IllegalArgumentException("EL valor introducido debe tener entre 3 y 30 caracteres");
 	    }
 	    if (!letra_espacio.matches("[\\p{L} ]+")) {
 	        throw new IllegalArgumentException("EL valor introducido solo puede contener letras y espacios");
