@@ -8,6 +8,7 @@ public class Partido implements Identificador {
 	private HashMap <Integer,Equipo> equipos= new HashMap<Integer,Equipo>();
 	private Date fecha;
 	private HashMap <Integer,Integer> carreras= new HashMap<Integer,Integer>();
+	private Estadio estadio;
 	private int cantAudiencia;
 	private boolean terminado;
 	
@@ -16,15 +17,16 @@ public class Partido implements Identificador {
 		return id;
 	}
 	public void setId(String id){
-		
+		this.id = id;
 	}
 	//definnicion del constructor
-	public Partido(String id, Date fecha, int cantAudiencia, Equipo homeClub, Equipo visitante,Integer homeCarreras,Integer visitanteCarreras ,boolean terminado) {
+	public Partido(String id, Date fecha, Estadio estadio, int cantAudiencia, Equipo homeClub, Equipo visitante,Integer homeCarreras,Integer visitanteCarreras ,boolean terminado) {
 		setId(id);
 		agregarEquipos(homeClub ,visitante);
 		setFecha(fecha);
 		agregarCarreras(homeCarreras,visitanteCarreras);
 		setCantAudiencia(cantAudiencia);
+		setEstadio(estadio);
 	}
 	//definicion de getters y setters
 
@@ -33,6 +35,7 @@ public class Partido implements Identificador {
 	}
 	public void setFecha(Date fecha) {
 	    // validar y asignar
+		this.fecha = fecha;
 	}
 
 	public int getCantAudiencia() {
@@ -40,6 +43,7 @@ public class Partido implements Identificador {
 	}
 	public void setCantAudiencia(int cantAudiencia) {
 	    // validar y asignar
+		this.cantAudiencia = cantAudiencia;
 		
 	}
 
@@ -47,7 +51,20 @@ public class Partido implements Identificador {
 	    return terminado;
 	}
 	public void setTerminado(boolean terminado) {
-	    // validar y asignar
+	    if (carreras.get(0) != carreras.get(1)){
+	    	this.terminado = terminado;
+	    	if (terminado){
+	    		if (this.carreras.get(0) > this.carreras.get(1)){
+	    			this.equipos.get(0).setPuntos(this.equipos.get(0).getPuntos() + 1);
+	    			System.out.println("gana el equipo 1");
+	    		} else if (this.carreras.get(0) < this.carreras.get(1)) {
+	    			this.equipos.get(1).setPuntos(this.equipos.get(1).getPuntos() + 1);
+	    			System.out.println("gana el equipo 2");
+	    		} else {
+	    			throw new IllegalArgumentException("El partido " + this.id + " no puede acabar hasta tanto no sea desempatado");
+	    		}
+	    	}
+	    }
 	}
 
 	public void resolverPartido (){
@@ -74,6 +91,14 @@ public class Partido implements Identificador {
 	
 	public HashMap<Integer, Integer> getCarreras(){
 		return carreras;
+	}
+	
+	public void setEstadio(Estadio estadio){
+		this.estadio = estadio;
+	}
+	
+	public Estadio getEstadio(){
+		return this.estadio;
 	}
 	
 }

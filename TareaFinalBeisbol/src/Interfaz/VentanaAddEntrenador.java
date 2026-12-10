@@ -1,20 +1,28 @@
 package Interfaz;
 
 import javax.swing.JPanel;
+
 import java.awt.BorderLayout;
+
 import javax.swing.Box;
+
 import java.awt.Component;
+
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
+import Logica.Entrenador;
+
 import java.awt.Dimension;
 
-public class VentanaAddEntrenador extends JPanel {
+public class VentanaAddEntrenador extends JPanel implements CreadorDePeloteros{
 	
 	private JTextField nombre;
 	private JTextField id;
 	private JTextField numero;
 	private JTextField experiencia;
+	private JTextField annosEnEquipo;
 	
 	public VentanaAddEntrenador() {
 		setOpaque(false);
@@ -65,6 +73,19 @@ public class VentanaAddEntrenador extends JPanel {
 		Component verticalGlue_3 = Box.createVerticalGlue();
 		raiz.add(verticalGlue_3);
 		
+		JLabel lblAosEnEl = new JLabel("A\u00F1os en el Equipo");
+		lblAosEnEl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		raiz.add(lblAosEnEl);
+		
+		annosEnEquipo = new JTextField();
+		annosEnEquipo.setMaximumSize(new Dimension(100, 20));
+		annosEnEquipo.setHorizontalAlignment(SwingConstants.CENTER);
+		annosEnEquipo.setColumns(10);
+		raiz.add(annosEnEquipo);
+		
+		Component verticalGlue_5 = Box.createVerticalGlue();
+		raiz.add(verticalGlue_5);
+		
 		JLabel lblAosDeExperiencia = new JLabel("A\u00F1os de Experiencia");
 		lblAosDeExperiencia.setAlignmentX(Component.CENTER_ALIGNMENT);
 		raiz.add(lblAosDeExperiencia);
@@ -77,6 +98,15 @@ public class VentanaAddEntrenador extends JPanel {
 		
 		Component verticalGlue_4 = Box.createVerticalGlue();
 		raiz.add(verticalGlue_4);
+	}
+	
+	@Override
+	public Entrenador crearPelotero(){
+		Entrenador entrenador = new Entrenador(this.id.getText(), this.nombre.getText(),
+											   Integer.parseInt(this.numero.getText()),
+											   Integer.parseInt(this.annosEnEquipo.getText()),
+											   Integer.parseInt(this.experiencia.getText()));
+		return entrenador;
 	}
 
 }

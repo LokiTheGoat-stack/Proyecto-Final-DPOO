@@ -1,22 +1,41 @@
 package Interfaz;
 
 import javax.swing.JFrame;
+
 import java.awt.BorderLayout;
+
 import javax.swing.JPanel;
 import javax.swing.Box;
+
 import java.awt.Component;
+
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
 import java.awt.Dimension;
+
 import javax.swing.JButton;
 import javax.swing.border.LineBorder;
+
+import Logica.Jugador;
+import Logica.Pelotero;
+
 import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class VentanaAddError extends JFrame {
 	private JTextField error;
+	private Jugador jugador;
+	private ElementoAgregadoListener listener;
 	
-	public VentanaAddError() {
+	public VentanaAddError(Jugador jugador, ElementoAgregadoListener listener) {
+		this.listener = listener;
+		
+		this.jugador = jugador;
+		
 		setTitle("A\u00F1adir Error");
 		getContentPane().setLayout(new BorderLayout(0, 0));
 		
@@ -52,8 +71,34 @@ public class VentanaAddError extends JFrame {
 		raiz.add(verticalGlue_1);
 		
 		JButton btnAnadirError = new JButton("A\u00F1adir Error");
+		btnAnadirError.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				addError();
+			}
+		});
 		btnAnadirError.setAlignmentX(Component.CENTER_ALIGNMENT);
 		raiz.add(btnAnadirError);
 	}
-
+	
+	public void addError(){
+		try{
+			this.jugador.addError(this.error.getText());
+			this.listener.elementoAgregado();
+			this.dispose();
+		}
+		catch (IllegalArgumentException error){
+			mostrarError(error.getMessage());
+		}
+		catch (Exception errorDesconocido){
+			mostrarError("Excepcion desconocida: " + errorDesconocido);
+		}
+	}
+	public void mostrarError(String error){
+		JOptionPane.showMessageDialog(
+				VentanaAddError.this,
+				error,
+				"Datos Invalidos",
+				JOptionPane.ERROR_MESSAGE);
+	}
 }

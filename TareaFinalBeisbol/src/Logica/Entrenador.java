@@ -21,8 +21,9 @@ public class Entrenador extends Pelotero { //TERMINADO
 2-el entrenador posee mas años en el equipo que años de exp, en este caso asumimos que dicha persona era un jugador y luego de un tiempo cambio a entrenador*/
 		if(aniosExperiencia<0){
 			throw new IllegalArgumentException("La cantidad de años en el equipo no debe ser negativa");
-		}else if(aniosExperiencia>100)
+		}else if(aniosExperiencia>80)
 			throw new IllegalArgumentException("Es imposible que un entrenador lleve"+aniosExperiencia+"años entrenando(debe de estar entre 0 y 100");
+		this.aniosExperiencia=aniosExperiencia;
 	}
 
 

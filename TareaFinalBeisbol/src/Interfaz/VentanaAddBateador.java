@@ -1,15 +1,24 @@
 package Interfaz;
 
 import javax.swing.JPanel;
+
 import java.awt.BorderLayout;
+
 import javax.swing.Box;
+
 import java.awt.Component;
+
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
+import Logica.Bateador;
+import Logica.Lanzador;
+import Logica.Pelotero;
+
 import java.awt.Dimension;
 
-public class VentanaAddBateador extends JPanel {
+public class VentanaAddBateador extends JPanel implements CreadorDePeloteros {
 	
 	private JTextField nombre;
 	private JTextField id;
@@ -18,6 +27,7 @@ public class VentanaAddBateador extends JPanel {
 	private JTextField vecesAlBate;
 	private JTextField hits;
 	private JTextField homeruns;
+	private JTextField aniosEnEquipo;
 	
 	public VentanaAddBateador() {
 		setOpaque(false);
@@ -67,6 +77,19 @@ public class VentanaAddBateador extends JPanel {
 		
 		Component verticalGlue_3 = Box.createVerticalGlue();
 		raiz.add(verticalGlue_3);
+		
+		JLabel lblAosEnEl = new JLabel("A\u00F1os en el Equipo");
+		lblAosEnEl.setAlignmentX(Component.CENTER_ALIGNMENT);
+		raiz.add(lblAosEnEl);
+		
+		aniosEnEquipo = new JTextField();
+		aniosEnEquipo.setMaximumSize(new Dimension(100, 20));
+		aniosEnEquipo.setHorizontalAlignment(SwingConstants.CENTER);
+		aniosEnEquipo.setColumns(10);
+		raiz.add(aniosEnEquipo);
+		
+		Component verticalGlue_8 = Box.createVerticalGlue();
+		raiz.add(verticalGlue_8);
 		
 		JLabel lblPosicion = new JLabel("Posicion");
 		lblPosicion.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -119,6 +142,20 @@ public class VentanaAddBateador extends JPanel {
 		
 		Component verticalGlue_4 = Box.createVerticalGlue();
 		raiz.add(verticalGlue_4);
+	}
+
+	@Override
+	public Bateador crearPelotero(){
+		Bateador bateador = new Bateador(this.id.getText(),
+										 this.nombre.getText(),
+										 Integer.parseInt(this.numero.getText()),
+										 Integer.parseInt(this.aniosEnEquipo.getText()),
+								   	     this.posicion.getText(),
+										 Integer.parseInt(this.vecesAlBate.getText()),
+									     Integer.parseInt(this.hits.getText()),
+									     Integer.parseInt(this.homeruns.getText())
+										 );
+		return bateador;
 	}
 
 }

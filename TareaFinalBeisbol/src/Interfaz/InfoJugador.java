@@ -22,6 +22,9 @@ import java.awt.event.MouseEvent;
 
 public class InfoJugador extends JPanel {
 	
+	ElementoAgregadoListener listener;
+	Jugador jugador;
+	
 	//Listas
 	ListaEditable listaLesiones = new ListaEditable();
 	ListaEditable listaErrores = new ListaEditable();
@@ -44,7 +47,9 @@ public class InfoJugador extends JPanel {
 	JLabel lblPromedioCarrerasLimpias = new JLabel("Promedio de Carreras Limpias");
 	JLabel lblPromedioCarreraslimpiasjugador = new JLabel("carrerasLimpiasJugador");
 	
-	public InfoJugador() {
+	public InfoJugador(ElementoAgregadoListener listenerIn) {
+		this.listener = listenerIn;
+		
 		setOpaque(false);
 		setLayout(new BorderLayout(0, 0));
 		
@@ -171,10 +176,21 @@ public class InfoJugador extends JPanel {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
 				
-				VentanaAddLesion ventanaAddLesion = new VentanaAddLesion();
+				VentanaAddLesion ventanaAddLesion = new VentanaAddLesion(jugador, listener);
 				ventanaAddLesion.setBounds(500, 200, 350, 200);
 				ventanaAddLesion.show();
 				
+			}
+		});
+		
+		listaLesiones.btnEliminar.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				if (listaLesiones.lista.getSelectedIndex() != -1){
+					jugador.removeLesion(listaLesiones.lista.getSelectedIndex());
+					refrescarInfoJugador(jugador);
+					listener.elementoAgregado();
+				}
 			}
 		});
 		
@@ -182,20 +198,33 @@ public class InfoJugador extends JPanel {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
 				
-				VentanaAddError ventanaAddError = new VentanaAddError();
+				VentanaAddError ventanaAddError = new VentanaAddError(jugador, listener);
 				ventanaAddError.setBounds(500, 200, 350, 200);
 				ventanaAddError.show();
 				
 			}
 		});
+		
+		listaErrores.btnEliminar.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				if (listaErrores.lista.getSelectedIndex() != -1){
+					jugador.removeError(listaErrores.lista.getSelectedIndex());
+					refrescarInfoJugador(jugador);
+					listener.elementoAgregado();
+				}
+			}
+		});
 	}
 	
 	public void refrescarInfoJugador (Jugador jugador){
+		this.jugador = jugador;
+		
 		this.lblPosicionjugador.setText(jugador.getPosicion());
 		this.lblVecesbatejugador.setText("" + jugador.getVecesAlBate());
 		this.lblHitsjugador.setText("" + jugador.getHits());
 		this.lblHomerunsjugador.setText("" + jugador.getHomeRuns());
-		
+	
 		if (jugador instanceof Lanzador){
 			this.lblEntradaslanzadasjugador.setText("" + ((Lanzador) jugador).getEntradasLanzadas());
 			this.lblCarrerasPermitidasjugador.setText("" + ((Lanzador) jugador).getCarrerasPermitidas());
@@ -209,6 +238,18 @@ public class InfoJugador extends JPanel {
 			this.lblEntradaslanzadasjugador.setText("");
 			this.lblCarrerasPermitidasjugador.setText("");
 			this.lblPromedioCarreraslimpiasjugador.setText("");
+		}
+		
+		this.listaErrores.clear();
+		for (String error : jugador.getErrores()){
+			System.out.println(error);
+			this.listaErrores.modelo.addElement(error);
+		}
+		
+		this.listaLesiones.clear();
+		for (String lesion : jugador.getLesiones()){
+			System.out.println(lesion);
+			this.listaLesiones.modelo.addElement(lesion);
 		}
 ;	}
 

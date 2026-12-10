@@ -24,7 +24,7 @@ import Logica.Entrenador;
 import Logica.Jugador;
 import Logica.Pelotero;
 
-public class TarjetaJugador extends JPanel {
+public class TarjetaJugador extends JPanel implements ElementoAgregadoListener {
 	
 	Pelotero pelotero;
 	
@@ -38,7 +38,11 @@ public class TarjetaJugador extends JPanel {
 	
 	JPanel infoPelotero;
 	
-	public TarjetaJugador() {
+	ElementoAgregadoListener listener;
+	
+	public TarjetaJugador(ElementoAgregadoListener listener) {
+		this.listener = listener;
+		
 		setLayout(new BorderLayout(0, 0));
 		
 		JPanel panel = new JPanel();
@@ -153,7 +157,7 @@ public class TarjetaJugador extends JPanel {
 			this.lblRoljugador.setText("Entrenador");
 		} else {
 			System.out.println("Mostrando info Jugador");
-			InfoJugador infoJugador = new InfoJugador();
+			InfoJugador infoJugador = new InfoJugador(TarjetaJugador.this);
 			infoJugador.refrescarInfoJugador((Jugador) pelotero);
 			infoPelotero.add(infoJugador, BorderLayout.CENTER);
 			if (pelotero instanceof Bateador){
@@ -163,6 +167,12 @@ public class TarjetaJugador extends JPanel {
 				this.lblRoljugador.setText("Lanzador");
 			}
 		}
+	}
+
+	@Override
+	public void elementoAgregado() {
+		this.refrescarTarjeta(pelotero);
+		listener.elementoAgregado();
 	}
 
 }

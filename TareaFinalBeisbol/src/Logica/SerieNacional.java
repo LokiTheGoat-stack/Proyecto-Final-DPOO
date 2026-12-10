@@ -9,20 +9,18 @@ public class SerieNacional {
 	private ArrayList<Equipo> equipos;
 	private ArrayList<Fase> fases;
 	private ArrayList<Estadio> estadios;
-	private ArrayList<Partido> partidos;
 	
 	//difinicion del constructor
 	public SerieNacional() {
 	    this.faseActiva = 0;
 	    this.equipos = new ArrayList<Equipo>();
 	    this.fases = new ArrayList<Fase>();
-	    fases.add(new Fase("Primera Fase", new Date(), new Date(), 16));
+	    fases.add(new Fase("Temporada Regular", new Date(), new Date(), 16));
 	    fases.add(new Fase("Cuartos de Final", new Date(), new Date(), 8));
-	    fases.add(new Fase("Semifinal", new Date(), new Date(), 4));
+	    fases.add(new Fase("Semifinales", new Date(), new Date(), 4));
 	    fases.add(new Fase("Final", new Date(), new Date(), 2));
 	    
 	    this.estadios = new ArrayList<Estadio>();
-	    this.partidos = new ArrayList<Partido>();
 	}
 	
 	//definicion de getters y setters
@@ -34,12 +32,18 @@ public class SerieNacional {
 		this.estadios.add(x);
 	}
 	
-	public void Partido(Partido x){
-		this.partidos.add(x);
-	}
-	
 	public ArrayList<Equipo> getEquipos(){
 		return this.equipos;
+	}
+	
+	public ArrayList<Equipo> getEquiposActivos(){
+		ArrayList<Equipo> activos = new ArrayList<Equipo>();
+		for (Equipo equipo : equipos){
+			if (equipo.getEstaActivo()){
+				activos.add(equipo);
+			}
+		}
+		return activos;
 	}
 	
 	public Equipo getEquipo(int i){
@@ -50,5 +54,39 @@ public class SerieNacional {
 		return this.estadios;
 	}
 	
+	public Fase getFaseActual(){
+		return this.fases.get(this.faseActiva);
+	}
+	
+	public Equipo getPeorEquipo(){
+		Equipo peor = this.getEquiposActivos().get(0);
+		int menosPuntos = 16;
+		for (Equipo equipo : this.getEquiposActivos()){
+			if (equipo.getPuntos() < menosPuntos){
+				peor = equipo; 
+			}
+		}
+		return peor;
+	}
+	
+	public void pasarDeFase(){
+		if (this.faseActiva < 3){
+			boolean listo = true;
+			for (Partido partido : this.getFaseActual().getPartidos()){
+				if (partido.getTerminado() == false){
+					listo = false;
+				}
+			}
+			
+			if(listo){
+				this.faseActiva++;
+				for (int i = 0; i < this.getFaseActual().getCantEquipos(); i++){
+					this.getPeorEquipo().desactivar();
+				}
+			} else{
+				throw new IllegalArgumentException("Falta al menos un partido por terminar en esta fase");
+			}
+		}
+	}
 	//public Equipo getMejorEquipo;\\
 }

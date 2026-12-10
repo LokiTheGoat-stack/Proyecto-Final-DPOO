@@ -1,24 +1,40 @@
 package Interfaz;
 
 import javax.swing.JFrame;
+
 import java.awt.BorderLayout;
+
 import javax.swing.JPanel;
 import javax.swing.Box;
+
 import java.awt.Component;
+
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
 import java.awt.Dimension;
+
 import javax.swing.JButton;
 import javax.swing.border.LineBorder;
+
+import Logica.Jugador;
+import Logica.Pelotero;
+
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 public class VentanaAddLesion extends JFrame {
 	private JTextField lesion;
+	private Jugador jugador;
+	private ElementoAgregadoListener listener;
 	
-	public VentanaAddLesion() {
+	public VentanaAddLesion(Jugador jugador, ElementoAgregadoListener listener) {
+		this.jugador = jugador;
+		this.listener = listener;
+		
 		setTitle("A\u00F1adir Lesi\u00F3n");
 		getContentPane().setLayout(new BorderLayout(0, 0));
 		
@@ -57,11 +73,32 @@ public class VentanaAddLesion extends JFrame {
 		btnAnadirLesion.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
-				
+				addLesion();
 			}
 		});
 		btnAnadirLesion.setAlignmentX(Component.CENTER_ALIGNMENT);
 		raiz.add(btnAnadirLesion);
 	}
-
+	
+	public void addLesion(){
+		try{
+		this.jugador.addLesion(this.lesion.getText());
+		this.listener.elementoAgregado();
+		this.dispose();
+		}
+		catch (IllegalArgumentException error){
+			mostrarError(error.getMessage());
+		}
+		catch (Exception errorDesconocido){
+			mostrarError("Excepcion desconocida: " + errorDesconocido);
+		}
+	}
+	
+	public void mostrarError(String error){
+		JOptionPane.showMessageDialog(
+				VentanaAddLesion.this,
+				error,
+				"Datos Invalidos",
+				JOptionPane.ERROR_MESSAGE);
+	}
 }

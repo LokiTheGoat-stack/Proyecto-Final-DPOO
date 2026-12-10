@@ -17,25 +17,34 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 
 import Logica.Partido;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class TarjetaPartido extends JPanel {
 	
-	JLabel lblEquipo1 = new JLabel("Equipo 1");
-	JLabel lblEquipo2 = new JLabel("Equipo 2");
-	JLabel lblVs = new JLabel("VS");
-	JLabel lblCarreras1 = new JLabel("Carreras 1");
-	JLabel lblCarreras2 = new JLabel("Carreras 2");
-	JLabel lblFecha = new JLabel("Fecha");
-	JLabel lblFechapartido = new JLabel("fechaPartido");
-	JLabel lblParticipantes = new JLabel("Participantes");
-	JLabel lblParticipantespartido = new JLabel("participantesPartido");
-	JLabel lblEstado = new JLabel("Estado");
-	JLabel lblEstadopartido = new JLabel("estadoPartido");
-	JButton btnTerminarPartido = new JButton("Terminar Partido");
+	JLabel lblEquipo1;
+	JLabel lblEquipo2;
+	JLabel lblVs;
+	JLabel lblCarreras1;
+	JLabel lblCarreras2;
+	JLabel lblFecha;
+	JLabel lblFechapartido;
+	JLabel lblParticipantes;
+	JLabel lblParticipantespartido;
+	JLabel lblEstado;
+	JLabel lblEstadopartido;
+	JButton btnTerminarPartido;
+	JLabel lblEstadioPartido;
+	Partido partido;
+	ElementoAgregadoListener listener;
 	
-	public TarjetaPartido() {
+	public TarjetaPartido(ElementoAgregadoListener listenerIn) {
+		this.listener = listenerIn;
+		
 		setBackground(new Color(255, 255, 255));
 		setLayout(new BorderLayout(0, 0));
+		
+		vaciarTarjetaPartido();
 		
 		JPanel panelSup = new JPanel();
 		add(panelSup, BorderLayout.NORTH);
@@ -94,6 +103,20 @@ public class TarjetaPartido extends JPanel {
 		Component verticalGlue_1 = Box.createVerticalGlue();
 		raiz.add(verticalGlue_1);
 		
+		JLabel lblEstadio = new JLabel("Estadio");
+		lblEstadio.setAlignmentX(0.5f);
+		raiz.add(lblEstadio);
+		
+		Component verticalStrut_4 = Box.createVerticalStrut(5);
+		raiz.add(verticalStrut_4);
+		
+		lblEstadioPartido = new JLabel("");
+		lblEstadioPartido.setAlignmentX(0.5f);
+		raiz.add(lblEstadioPartido);
+		
+		Component verticalGlue_4 = Box.createVerticalGlue();
+		raiz.add(verticalGlue_4);
+		
 		lblParticipantes.setAlignmentX(Component.CENTER_ALIGNMENT);
 		raiz.add(lblParticipantes);
 		
@@ -120,15 +143,48 @@ public class TarjetaPartido extends JPanel {
 		
 		btnTerminarPartido.setAlignmentX(Component.CENTER_ALIGNMENT);
 		raiz.add(btnTerminarPartido);
+		
+
+		btnTerminarPartido.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				partido.setTerminado(true);
+				refrescarTarjetaPartido(partido);
+				listener.elementoAgregado();
+			}
+		});
 	}
 
 	public void refrescarTarjetaPartido(Partido partido){
+		this.partido = partido;
 		this.lblEquipo1.setText(partido.getEquipos().get(0).getNombre());
 		this.lblEquipo2.setText(partido.getEquipos().get(1).getNombre());
 		this.lblCarreras1.setText(partido.getCarreras().get(0) + " Carreras");
 		this.lblCarreras2.setText(partido.getCarreras().get(1) + " Carreras");
 		this.lblFechapartido.setText("" + partido.getFecha());
+		this.lblEstadioPartido.setText(partido.getEstadio().getNombre());
 		this.lblParticipantespartido.setText("" + partido.getCantAudiencia());
 		this.lblEstadopartido.setText(partido.getTerminado() ? "Terminado" : "No terminado");
+		if (partido.getTerminado()){
+			btnTerminarPartido.setEnabled(false);;
+		}
+		else{
+			btnTerminarPartido.setEnabled(true);
+		}
+	}
+	
+	public void vaciarTarjetaPartido(){
+		lblEquipo1 = new JLabel("Equipo");
+		lblEquipo2 = new JLabel("Equipo");
+		lblVs = new JLabel("VS");
+		lblCarreras1 = new JLabel("Carreras Equipo");
+		lblCarreras2 = new JLabel("Carreras Equipo");
+		lblFecha = new JLabel("Fecha");
+		lblFechapartido = new JLabel("");
+		lblParticipantes = new JLabel("Participantes");
+		lblParticipantespartido = new JLabel("");
+		lblEstado = new JLabel("Estado");
+		lblEstadopartido = new JLabel("");
+		btnTerminarPartido = new JButton("Terminar Partido");
 	}
 }

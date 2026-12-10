@@ -237,7 +237,7 @@ public class TarjetaEquipo extends JPanel {
 	
 	public void refrescarListaLesionados(){
 		modeloLesionados.clear();
-		for (Pelotero integrante : equipo.getIntegrantes()){
+		for (Pelotero integrante : equipo.getPeloteros()){
 			if (integrante instanceof Jugador){
 				if (((Jugador) integrante).getLesiones().size() > 0){
 					modeloLesionados.addElement(integrante.getNombre());

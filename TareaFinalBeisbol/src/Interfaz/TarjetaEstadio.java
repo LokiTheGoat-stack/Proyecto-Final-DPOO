@@ -25,6 +25,8 @@ public class TarjetaEstadio extends JPanel {
 	
 	public TarjetaEstadio() {
 		
+		vaciarTarjetaEstadio();
+		
 		setBackground(new Color(255, 255, 255));
 		setLayout(new BorderLayout(0, 0));
 		
@@ -85,5 +87,11 @@ public class TarjetaEstadio extends JPanel {
 		this.lblEstadionombre.setText(estadio.getNombre());
 		this.lblProvincianombre.setText(estadio.getProvincia());
 		this.lblCapacidadcant.setText("" + estadio.getCapacidad());
+	}
+	
+	public void vaciarTarjetaEstadio(){
+		this.lblEstadionombre.setText("");
+		this.lblProvincianombre.setText("");
+		this.lblCapacidadcant.setText("");
 	}
 }

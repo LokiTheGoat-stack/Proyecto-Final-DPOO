@@ -49,10 +49,16 @@ import javax.swing.JLayeredPane;
 import Logica.Controladora;
 import Logica.SerieNacional;
 
-public class VentanaPrincipal extends JFrame {
+public class VentanaPrincipal extends JFrame implements ElementoAgregadoListener{
+	TabResumen tabResumen;
+	TabPartidos tabPartidos;
+	TabEstadios tabEstadios;
+	TabEquipos tabEquipos;
+	
 	public VentanaPrincipal() {
 		setTitle("Gestor de Serie Nacional de Beisbol");
 		setBounds(300, 100, 920, 500);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
 		Box raiz = Box.createVerticalBox();
 		getContentPane().add(raiz, BorderLayout.CENTER);
@@ -64,17 +70,23 @@ public class VentanaPrincipal extends JFrame {
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
 		tabs.add(tabbedPane);
 		
-		TabResumen tabResumen = new TabResumen();
+		tabResumen = new TabResumen(VentanaPrincipal.this);
 		tabbedPane.addTab("Resumen", null, tabResumen, null);
 		
-		TabPartidos tabPartidos = new TabPartidos();
+		tabPartidos = new TabPartidos(VentanaPrincipal.this);
 		tabbedPane.addTab("Partidos", null, tabPartidos, null);
 		
-		TabEstadios tabEstadios = new TabEstadios();
+		tabEstadios = new TabEstadios();
 		tabbedPane.addTab("Estadios", null, tabEstadios, null);
 		
-		TabEquipos tabEquipos = new TabEquipos();
+		tabEquipos = new TabEquipos();
 		tabbedPane.addTab("Equipos", null, tabEquipos, null);
+	}
+
+	@Override
+	public void elementoAgregado() {
+		tabEquipos.refrescarPaneles();
+		tabPartidos.refrescarLista();
 	}
 
 }

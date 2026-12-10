@@ -1,15 +1,24 @@
 package Interfaz;
 
 import javax.swing.JPanel;
+
 import java.awt.BorderLayout;
+
 import javax.swing.Box;
+
 import java.awt.Component;
+
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
+import Logica.Entrenador;
+import Logica.Lanzador;
+import Logica.Pelotero;
+
 import java.awt.Dimension;
 
-public class VentanaAddLanzador extends JPanel {
+public class VentanaAddLanzador extends JPanel  implements CreadorDePeloteros{
 	
 	private JTextField nombre;
 	private JTextField id;
@@ -21,6 +30,7 @@ public class VentanaAddLanzador extends JPanel {
 	private JTextField entradas;
 	private JTextField carreras;
 	private JTextField promedioCarrerasLimpias;
+	private JTextField annosEnEquipo;
 	
 	public VentanaAddLanzador() {
 		setOpaque(false);
@@ -76,6 +86,19 @@ public class VentanaAddLanzador extends JPanel {
 		
 		Component verticalGlue_3 = Box.createVerticalGlue();
 		columnaIzq.add(verticalGlue_3);
+		
+		JLabel label = new JLabel("A\u00F1os en el Equipo");
+		label.setAlignmentX(0.5f);
+		columnaIzq.add(label);
+		
+		annosEnEquipo = new JTextField();
+		annosEnEquipo.setMaximumSize(new Dimension(100, 20));
+		annosEnEquipo.setHorizontalAlignment(SwingConstants.CENTER);
+		annosEnEquipo.setColumns(10);
+		columnaIzq.add(annosEnEquipo);
+		
+		Component verticalGlue_12 = Box.createVerticalGlue();
+		columnaIzq.add(verticalGlue_12);
 		
 		JLabel lblPosicion = new JLabel("Posicion");
 		lblPosicion.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -180,5 +203,23 @@ public class VentanaAddLanzador extends JPanel {
 		Component horizontalGlue = Box.createHorizontalGlue();
 		raiz.add(horizontalGlue);
 	}
+	
+	@Override
+	public Lanzador crearPelotero(){
+		Lanzador lanzador = new Lanzador(this.id.getText(),
+										 this.nombre.getText(),
+										 Integer.parseInt(this.numero.getText()),
+										 Integer.parseInt(this.annosEnEquipo.getText()),
+								   	     this.posicion.getText(),
+										 Integer.parseInt(this.vecesAlBate.getText()),
+									     Integer.parseInt(this.hits.getText()),
+									     Integer.parseInt(this.homeruns.getText()),
+									     Integer.parseInt(this.entradas.getText()),
+									     Integer.parseInt(this.carreras.getText()),
+									     Integer.parseInt(this.promedioCarrerasLimpias.getText())
+										 );
+		return lanzador;
+	}
+
 
 }

@@ -20,12 +20,15 @@ import javax.swing.JLabel;
 
 import Logica.Equipo;
 import Logica.Controladora;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 
 public class TabEquipos extends JPanel {
 	
 	JTabbedPane tabs;
+	ArrayList<PanelEquipo> paneles;
 	
 	public TabEquipos() {
 		setLayout(new BorderLayout(0, 0));
@@ -46,7 +49,17 @@ public class TabEquipos extends JPanel {
 	
 	public void inicializarTabs(){
 		for (Equipo equipo : Controladora.serie.getEquipos()){
-			tabs.addTab(equipo.getNombre(), null, new PanelEquipo(equipo), null);
+			PanelEquipo panel = new PanelEquipo(equipo);
+			tabs.addTab(equipo.getNombre(), null,panel , null);
+		}
+	}
+	
+	public void refrescarPaneles(){
+		for (int i = 0; i < tabs.getTabCount(); i++){
+			Component panel = tabs.getComponentAt(i);
+			if (panel instanceof PanelEquipo){
+				((PanelEquipo) panel).elementoAgregado();
+			}
 		}
 	}
 	

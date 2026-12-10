@@ -29,6 +29,8 @@ import javax.swing.AbstractListModel;
 import Logica.Equipo;
 import Logica.Controladora;
 import Logica.SerieNacional;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class TabResumen extends JPanel {
 	
@@ -49,9 +51,11 @@ public class TabResumen extends JPanel {
 	
 	JLabel lblFechaDelFinal = new JLabel("Fecha del Final");
 	JLabel lblFechaFinalDate = new JLabel("fechaFinalDate");
+	ElementoAgregadoListener listener;
 	
 	@SuppressWarnings({ "rawtypes", "unchecked", "serial" })
-	public TabResumen() {
+	public TabResumen(ElementoAgregadoListener listenerIn) {
+		this.listener = listenerIn;
 		
 		modeloDer = new DefaultListModel<>();
 		modeloIzq = new DefaultListModel<>();
@@ -144,6 +148,18 @@ public class TabResumen extends JPanel {
 		
 		Component verticalGlue_2 = Box.createVerticalGlue();
 		columnaCentral.add(verticalGlue_2);
+		btnPasarDeFase.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				try{
+					Controladora.serie.pasarDeFase();
+					listener.elementoAgregado();
+					refrescarResumen();
+				} catch (IllegalArgumentException error){
+					
+				}
+			}
+		});
 		
 		btnPasarDeFase.setAlignmentX(Component.CENTER_ALIGNMENT);
 		columnaCentral.add(btnPasarDeFase);
@@ -172,27 +188,28 @@ public class TabResumen extends JPanel {
 		add(panel_4, BorderLayout.EAST);
 
 		
-		refrescarListas();
+		refrescarResumen();
 		}
 
 	@SuppressWarnings({ "unchecked", "rawtypes", "serial" })
-	public void refrescarListas(){
+	public void refrescarResumen(){
 		
 		modeloIzq.clear();
 		modeloDer.clear();
 		
 		boolean izq = true;
-		for (Equipo equipo : Controladora.serie.getEquipos()){
-			if (equipo.isEstaActivo() == true){
-				if (izq){
-					modeloIzq.addElement(equipo.getNombre());
-					izq = false;
-				}
-				else {
-					modeloDer.addElement(equipo.getNombre());
-					izq = true;
-				}
+		for (Equipo equipo : Controladora.serie.getEquiposActivos()){
+			if (izq){
+				modeloIzq.addElement(equipo.getNombre());
+				izq = false;
 			}
+			else {
+				modeloDer.addElement(equipo.getNombre());
+				izq = true;
+			}
+
 		}
+		
+		this.lblFaseActualNombre.setText(Controladora.serie.getFaseActual().getNombre());
 	}
 }

@@ -20,7 +20,7 @@ import java.awt.event.MouseEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeEvent;
 
-public class PanelEquipo extends JPanel {
+public class PanelEquipo extends JPanel implements ElementoAgregadoListener {
 	
 	Equipo equipo;
 	
@@ -52,7 +52,7 @@ public class PanelEquipo extends JPanel {
 		tarjetaEquipo = new TarjetaEquipo(equipo);
 		panelDerecho.add(tarjetaEquipo, "equipo");
 		
-		tarjetaJugador = new TarjetaJugador();
+		tarjetaJugador = new TarjetaJugador(PanelEquipo.this);
 		panelDerecho.add(tarjetaJugador, "jugador");
 		
 		// Cambiar entre tarjetas jugador y equipo
@@ -62,7 +62,7 @@ public class PanelEquipo extends JPanel {
 					int index = listaIntegrantes.lista.getSelectedIndex();
 					if (index != -1){
 						System.out.println("Valor cambiado");
-						tarjetaJugador.refrescarTarjeta(equipo.getIntegrante(index));
+						tarjetaJugador.refrescarTarjeta(equipo.getPelotero(index));
 						mostrarTarjetaJugador();
 					}
 				}
@@ -81,8 +81,8 @@ public class PanelEquipo extends JPanel {
 			@Override
 			public void mouseClicked(MouseEvent arg0) {
 				if(listaIntegrantes.lista.getSelectedIndex() != -1){
-					equipo.removeIntegrante(listaIntegrantes.lista.getSelectedIndex());
-					listaIntegrantes.modelo.removeElementAt(listaIntegrantes.lista.getSelectedIndex());
+					equipo.removePelotero(listaIntegrantes.lista.getSelectedIndex());
+					refrescarLista();
 					tarjetaEquipo.refrescarTarjetaEquipo();
 					mostrarTarjetaEquipo();
 				}
@@ -94,13 +94,13 @@ public class PanelEquipo extends JPanel {
 	
 	public void refrescarLista(){
 		listaIntegrantes.clear();
-		for (Pelotero pelotero : equipo.getIntegrantes()){
+		for (Pelotero pelotero : equipo.getPeloteros()){
 			listaIntegrantes.add(pelotero.getNombre());
 		}
 	}
 	
 	public void abrirVentanaAddIntegrante(){
-		VentanaAddIntegrante ventanaAddIntegrante = new VentanaAddIntegrante();
+		VentanaAddIntegrante ventanaAddIntegrante = new VentanaAddIntegrante(equipo, PanelEquipo.this);
 		ventanaAddIntegrante.setBounds(500, 200, 520, 450);
 		ventanaAddIntegrante.show();
 	}
@@ -110,6 +110,12 @@ public class PanelEquipo extends JPanel {
 	}
 	public void mostrarTarjetaJugador(){
 		cardLayout.show(panelDerecho, "jugador");
+	}
+
+	@Override
+	public void elementoAgregado() {
+		refrescarLista();
+		this.tarjetaEquipo.refrescarTarjetaEquipo();
 	}
 
 }
