@@ -1,16 +1,17 @@
 package Logica;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.concurrent.ThreadLocalRandom;
 public class Fase {
 	private String nombre;
-	private Date fechaComienzo;
-	private Date fechaFinal;
+	private LocalDate fechaComienzo;
+	private LocalDate fechaFinal;
 	private int cantEquipos;
 	private ArrayList<Partido> partidos;
  
 	//definicion del constructor
-	public Fase(String nombre, Date fechaComienzo, Date fechaFinal, int cantEquipos) {
+	public Fase(String nombre, LocalDate fechaComienzo, LocalDate fechaFinal, int cantEquipos) {
 		setNombre(nombre);
 	    setFechaComienzo(fechaComienzo);
 	    setFechaFinal(fechaFinal);
@@ -26,17 +27,17 @@ public class Fase {
 	    this.nombre = nombre;
 	}
 
-	public Date getFechaComienzo() {
+	public LocalDate getFechaComienzo() {
 	    return fechaComienzo;
 	}
-	public void setFechaComienzo(Date fechaComienzo) {
+	public void setFechaComienzo(LocalDate fechaComienzo) {
 	    this.fechaComienzo = fechaComienzo;
 	}
 
-	public Date getFechaFinal() {
+	public LocalDate getFechaFinal() {
 	    return fechaFinal;
 	}
-	public void setFechaFinal(Date fechaFinal) {
+	public void setFechaFinal(LocalDate fechaFinal) {
 	    this.fechaFinal = fechaFinal;
 	}
 
@@ -71,9 +72,11 @@ public class Fase {
 		
 		ArrayList<Equipo> equiposTotal = Controladora.serie.getEquiposActivos();
 		int n = equiposTotal.size();
+		LocalDate fecha =  this.fechaComienzo;
 		
 		for (int i = 0; i < n; i++){
 			for (int j = i + 1; j < n; j++){
+			
 				Equipo equipo = equiposTotal.get(i);
 				Equipo equipoRestante = equiposTotal.get(j);
 				
@@ -94,8 +97,9 @@ public class Fase {
 				}
 				
 				// Crear el y agrergar el partido
-				Partido partido = new Partido(id, new Date(), estadio, estadio.getCapacidad(), equipo, equipoRestante, carreraA, carreraB, false);
+				Partido partido = new Partido(id, fecha, estadio, estadio.getCapacidad(), equipo, equipoRestante, carreraA, carreraB, false);
 				this.addPartido(partido);
+				fecha = fecha.plusDays(1);
 			}
 		}
 	}
@@ -106,6 +110,7 @@ public class Fase {
 		
 		ArrayList<Equipo> equiposTotal = Controladora.serie.getEquiposActivos();
 		int n = equiposTotal.size();
+		LocalDate fecha =  this.fechaComienzo;
 		
 		for (int i = 0; i < n -1 ; i += 2){
 			Equipo equipo = equiposTotal.get(i);
@@ -131,8 +136,10 @@ public class Fase {
 				}
 				
 				// Crear el y agrergar el partido
-				Partido partido = new Partido(id, new Date(), estadio, estadio.getCapacidad(), equipo, equipoB, carreraA, carreraB, false);
+				Partido partido = new Partido(id, fecha, estadio, estadio.getCapacidad(), equipo, equipoB, carreraA, carreraB, false);
 				this.addPartido(partido);
+
+				fecha = fecha.plusDays(1);
 			}
 		}
 	}

@@ -211,7 +211,9 @@ public class TabResumen extends JPanel {
 			}
 
 		}
-		
+		this.lblFechaFinalDate.setText(Controladora.serie.getFaseActual().getFechaFinal().toString());
+		this.lblFechaInicioDate.setText(Controladora.serie.getFaseActual().getFechaComienzo().toString());
+		System.out.println(Controladora.serie.getFaseActual().getFechaComienzo().toString());
 		this.lblFaseActualNombre.setText(Controladora.serie.getFaseActual().getNombre());
 	}
 	

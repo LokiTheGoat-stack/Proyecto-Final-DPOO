@@ -1,4 +1,5 @@
 package Logica;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashMap;
 
@@ -6,7 +7,7 @@ public class Partido implements Identificador {
 	
 	private String id;
 	private HashMap <Integer,Equipo> equipos= new HashMap<Integer,Equipo>();
-	private Date fecha;
+	private LocalDate fecha;
 	private HashMap <Integer,Integer> carreras= new HashMap<Integer,Integer>();
 	private Estadio estadio;
 	private int cantAudiencia;
@@ -20,7 +21,7 @@ public class Partido implements Identificador {
 		this.id = id;
 	}
 	//definnicion del constructor
-	public Partido(String id, Date fecha, Estadio estadio, int cantAudiencia, Equipo homeClub, Equipo visitante,Integer homeCarreras,Integer visitanteCarreras ,boolean terminado) {
+	public Partido(String id, LocalDate fecha, Estadio estadio, int cantAudiencia, Equipo homeClub, Equipo visitante,Integer homeCarreras,Integer visitanteCarreras ,boolean terminado) {
 		setId(id);
 		agregarEquipos(homeClub ,visitante);
 		setFecha(fecha);
@@ -30,10 +31,10 @@ public class Partido implements Identificador {
 	}
 	//definicion de getters y setters
 
-	public Date getFecha() {
+	public LocalDate getFecha() {
 	    return fecha;
 	}
-	public void setFecha(Date fecha) {
+	public void setFecha(LocalDate fecha) {
 	    // validar y asignar
 		this.fecha = fecha;
 	}

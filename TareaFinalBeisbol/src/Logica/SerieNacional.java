@@ -1,5 +1,6 @@
 package Logica;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -15,10 +16,14 @@ public class SerieNacional {
 	    this.faseActiva = 0;
 	    this.equipos = new ArrayList<Equipo>();
 	    this.fases = new ArrayList<Fase>();
-	    fases.add(new Fase("Temporada Regular", new Date(), new Date(), 16));
-	    fases.add(new Fase("Cuartos de Final", new Date(), new Date(), 8));
-	    fases.add(new Fase("Semifinales", new Date(), new Date(), 4));
-	    fases.add(new Fase("Final", new Date(), new Date(), 2));
+	    LocalDate fecha = LocalDate.now();
+	    fases.add(new Fase("Temporada Regular", fecha, fecha.plusDays(120), 16));
+	    fecha = fecha.plusDays(120);
+	    fases.add(new Fase("Cuartos de Final", fecha, fecha.plusDays(12), 8));
+	    fecha = fecha.plusDays(12);
+	    fases.add(new Fase("Semifinales", fecha, fecha.plusDays(6), 4));
+	    fecha = fecha.plusDays(6);
+	    fases.add(new Fase("Final", fecha, fecha.plusDays(3), 2));
 	    
 	    this.estadios = new ArrayList<Estadio>();
 	}
