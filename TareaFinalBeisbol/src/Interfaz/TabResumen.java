@@ -15,6 +15,7 @@ import java.awt.Component;
 import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 
 import java.awt.Rectangle;
 import java.awt.Dimension;
@@ -29,6 +30,7 @@ import javax.swing.AbstractListModel;
 import Logica.Equipo;
 import Logica.Controladora;
 import Logica.SerieNacional;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -156,7 +158,7 @@ public class TabResumen extends JPanel {
 					listener.elementoAgregado();
 					refrescarResumen();
 				} catch (IllegalArgumentException error){
-					
+					mostrarError(error.getMessage());
 				}
 			}
 		});
@@ -211,5 +213,13 @@ public class TabResumen extends JPanel {
 		}
 		
 		this.lblFaseActualNombre.setText(Controladora.serie.getFaseActual().getNombre());
+	}
+	
+	public void mostrarError(String error){
+		JOptionPane.showMessageDialog(
+				TabResumen.this,
+				error,
+				"Fallo al pasar de Fase",
+				JOptionPane.ERROR_MESSAGE);
 	}
 }

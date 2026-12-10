@@ -86,6 +86,7 @@ public class SerieNacional {
 			} else{
 				throw new IllegalArgumentException("Falta al menos un partido por terminar en esta fase");
 			}
+			this.getFaseActual().inicializarPartidos();
 		}
 	}
 	//public Equipo getMejorEquipo;\\

@@ -16,5 +16,7 @@ public class Controladora {
 			serie.addEstadio(estadio);
 		}
 		
+		serie.getFaseActual().inicializarPartidos();
+		
 	}
 }

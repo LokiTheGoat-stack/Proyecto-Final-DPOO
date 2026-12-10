@@ -55,7 +55,7 @@ public class Fase {
 	}
 	
 	public void inicializarPartidos(){
-		if (cantEquipos >= 8){
+		if (cantEquipos > 8){
 			System.out.println("Inicializando Partidos con sistema Todos contra Todos para " + Controladora.serie.getEquiposActivos().size() + " equipos");
 			inicializarPartidosFFA();
 		}
@@ -103,22 +103,21 @@ public class Fase {
 	public void inicializarPartidosEliminatorias(){
 		// Vaciamos los partidos para evitar errores
 		partidos.clear();
-
+		
 		ArrayList<Equipo> equiposTotal = Controladora.serie.getEquiposActivos();
-		ArrayList<Equipo> equiposRestantes = equiposTotal;
+		int n = equiposTotal.size();
 		
-		for (Equipo equipo : equiposRestantes){
-			Equipo equipoB = equiposTotal.get(equiposTotal.indexOf(equipo) + 1);
+		for (int i = 0; i < n -1 ; i += 2){
+			Equipo equipo = equiposTotal.get(i);
+			Equipo equipoB = equiposTotal.get(i + 1);
 			
-			equiposRestantes.remove(equipo);
-			equiposRestantes.remove(equipoB);
-			
-			for (int i = 0; i < 3; i++){  // Organiza 3 enfrentamientos para el par de equipos actual
+			for (int j = 0; j < 3; j++){  // Organiza 3 enfrentamientos para el par de equipos actual
 		
+				System.out.println("J = " + j);
 				// Crear el id
 				String inicialesE = "" + equipo.getNombre().charAt(0) + equipo.getNombre().toUpperCase().charAt(1);
 				String inicialesER = "" + equipoB.getNombre().charAt(0) + equipoB.getNombre().toUpperCase().charAt(1);
-				String id = "F" + this.cantEquipos + inicialesE + "vs" + inicialesER + i;	// Diferenciar los id los 3 partidos
+				String id = "F" + this.cantEquipos + inicialesE + "vs" + inicialesER + j;	// Diferenciar los id los 3 partidos
 
 				// Buscar un estadio
 				int index = ThreadLocalRandom.current().nextInt(0, Controladora.serie.getEstadios().size() - 1);
